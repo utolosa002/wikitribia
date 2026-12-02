@@ -57,7 +57,7 @@ function getGitHubRepoSlug(): string {
 }
 
 export function getWikimediaUserAgent(): string {
-  const contactEmail = requireEnvValue(CONTACT_EMAIL_ENV);
+  const contactEmail = process.env[CONTACT_EMAIL_ENV]?.trim();
   if (!contactEmail.includes("@")) {
     throw new Error(`${CONTACT_EMAIL_ENV} must be an email address`);
   }
